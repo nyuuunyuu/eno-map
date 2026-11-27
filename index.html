@@ -220,7 +220,7 @@ function init(data){
   topicMap = Object.fromEntries(D.topics.map(t => [t.id, t]));
   creatorMap = Object.fromEntries(D.creators.map(c => [c.id, c]));
   entryMap = Object.fromEntries(D.entries.map(e => [e.id, e]));
-  $('#foot').innerHTML = `<p>${esc(D.meta.note)}</p><p>動画の権利は各クリエイターにあります。役に立った講座は、元の投稿で本人をフォローしてください。</p><p class="anno" style="margin-top:16px">UPDATED ${esc(D.meta.updated)}</p>`;
+  $('#foot').innerHTML = `<p>${esc(D.meta.note)}</p><p>動画の権利は各クリエイターにあります。役に立った講座は、元の投稿で本人をフォローしてください。</p><p><a href="lessons/" style="text-decoration:underline;text-underline-offset:3px">全講座の一覧</a> · <a href="sitemap.xml" style="text-decoration:underline;text-underline-offset:3px">サイトマップ</a></p><p class="anno" style="margin-top:16px">UPDATED ${esc(D.meta.updated)}</p>`;
   $('#q').addEventListener('input', e => {
     filter.q = e.target.value.trim();
     if (filter.q && !/^(topics|topic-)/.test(view())) location.hash = 'topics';
