@@ -380,7 +380,7 @@ function vCreator(id){
   <h1 style="font-size:clamp(32px,4.6vw,56px);font-weight:320;line-height:1.1;letter-spacing:-.015em;margin:20px 0 12px">${esc(c.name)}</h1>
   <div class="meta"><span class="tag">${esc(c.lang)}</span>${c.followers?`<span class="tag">フォロワー ${esc(c.followers)}</span>`:''}<span class="tag">${esc(c.style)}</span></div>
   <p class="lead" style="margin:24px 0">${esc(c.desc)}</p>
-  ${c.url?`<a class="ghost" href="${esc(c.url)}" target="_blank" rel="noopener">Instagramを開く ↗</a>`:''}
+  ${c.url?`<a class="ghost" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.platform||'Instagram')}を開く ↗</a>`:''}
   <section class="sec">
     <div class="sec-h"><h2>収録している講座</h2></div>
     ${list.length ? `<div class="egrid">${list.map(card).join('')}</div>` : '<div class="empty">まだ講座を収録していません。YouTubeの自動収集で追加する予定です。</div>'}

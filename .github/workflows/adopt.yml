@@ -1,0 +1,123 @@
+name: 採用した候補を講座にする
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+concurrency: adopt-${{ github.event.issue.number }}
+
+jobs:
+  adopt:
+    if: github.event.label.name == '採用'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+
+      - name: Issueの内容をファイルにする
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/adopt
+          gh issue view ${{ github.event.issue.number }} --json number,title,body > /tmp/adopt/issue.json
+
+      - name: 字幕を取れたら取る（取れなくても続行）
+        continue-on-error: true
+        run: |
+          pip install -q youtube-transcript-api
+          python - <<'PY'
+          import json, re
+          from youtube_transcript_api import YouTubeTranscriptApi
+          body = json.load(open("/tmp/adopt/issue.json"))["body"]
+          vid = json.loads(re.search(r"<!-- eno-map-candidate\s*(\{.*\})\s*-->", body, re.S).group(1))["video_id"]
+          t = YouTubeTranscriptApi().fetch(vid, languages=["ja", "en"])
+          open("/tmp/adopt/transcript.txt", "w").write("\n".join(s.text for s in t))
+          print("transcript ok")
+          PY
+
+      - name: Claudeが要約・分類してdata.jsonに追加
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --max-turns 30
+            --allowedTools "Read,Edit,Write,Bash(python scripts/*),Bash(npm run lint)"
+          prompt: |
+            あなたは「絵の独学マップ」の編集者です。/tmp/adopt/issue.json の動画候補を、data.json の講座（entries）に1件追加してください。
+            字幕があれば /tmp/adopt/transcript.txt も読んでください（無ければタイトル・概要欄・チャンネルの情報から書く）。
+
+            手順:
+            1. data.json の meta / topics / levels / creators / entries と既存の講座の書き方を読む。
+            2. 新しい entry を作る:
+               - id: テーマの頭文字＋ハイフン＋英小文字の短い語（例 c-hue-shift）。既存と重複させない。
+               - title: 日本語。内容が一目で分かる短い題（例「色相をずらして影を塗る」）。
+               - topic: topics の id から1つ。level: 1=入門 2=基礎 3=応用。
+               - creator: creators にチャンネルがあればその id。無ければ creators に追加する
+                 （id は英小文字、name、handle は @ なし、url はチャンネルURL、platform は "YouTube"、
+                  followers は登録者数、lang、region（分かれば）、desc と style は他のクリエイターに合わせて日本語で短く）。
+               - platform: "YouTube"、url: 動画URL、stats: 再生数（例「12万回」）。
+               - points: 要点を2〜4個。日本語の要約で、発言の直訳や長い引用はしない。英語の動画も日本語で書く。
+               - practice: その日にできる具体的な練習課題を1つ。
+               - tags: 2〜4個。
+            3. 内容が絵の上達と関係ない・宣伝だけ・情報が足りず要約できない場合は、data.json を変更せず
+               /tmp/adopt/skip.txt に理由を1行書いて終了する。
+            4. meta.updated を今日の日付（YYYY-MM-DD）にする。
+            5. `npm run lint` を実行し、指摘があれば追加した文章を直す（既存の講座は触らない）。
+            6. `python scripts/build_pages.py` が成功することを確認する。
+            7. /tmp/adopt/summary.md に、追加した講座の id・題・テーマ・レベル・要点を短くまとめる。
+
+            git の commit や push、プルリクの作成はしないでください（このあとのステップが行います）。
+
+      - name: 結果を確認
+        id: check
+        run: |
+          if [ -f /tmp/adopt/skip.txt ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -f /tmp/adopt/summary.md ]; then
+            printf '\n\nCloses #%s\n' "${{ github.event.issue.number }}" >> /tmp/adopt/summary.md
+          else
+            printf 'Issue #%s の候補を講座に追加しました。\n\nCloses #%s\n' "${{ github.event.issue.number }}" "${{ github.event.issue.number }}" > /tmp/adopt/summary.md
+          fi
+
+      - name: 見送りならIssueにコメントして終了
+        if: steps.check.outputs.skip == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "Claudeが見送りました：$(cat /tmp/adopt/skip.txt)"
+          gh issue edit ${{ github.event.issue.number }} --remove-label 採用
+
+      - name: 文章チェック
+        if: steps.check.outputs.skip != 'true'
+        run: npm run lint
+
+      - name: プルリクを作る
+        id: pr
+        if: steps.check.outputs.skip != 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: adopt/issue-${{ github.event.issue.number }}
+          add-paths: data.json
+          commit-message: "講座を追加 (#${{ github.event.issue.number }})"
+          title: "講座を追加：${{ github.event.issue.title }}"
+          body-path: /tmp/adopt/summary.md
+          delete-branch: true
+
+      - name: Issueにプルリクのリンクを書く
+        if: steps.check.outputs.skip != 'true' && steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "プルリクを作りました → ${{ steps.pr.outputs.pull-request-url }}
+          内容を確認して Merge すると公開されます。Mergeするとこの Issue も閉じます。"

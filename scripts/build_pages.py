@@ -236,7 +236,7 @@ def build_creator(c, i):
         tags += f'<span class="tag">フォロワー {esc(c["followers"])}</span>'
     if c.get("style"):
         tags += f'<span class="tag">{esc(c["style"])}</span>'
-    ig = f'<a class="ghost" href="{esc(c["url"])}" target="_blank" rel="noopener">Instagramを開く ↗</a>' if c.get("url") else ""
+    ig = f'<a class="ghost" href="{esc(c["url"])}" target="_blank" rel="noopener">{esc(c.get("platform") or "Instagram")}を開く ↗</a>' if c.get("url") else ""
     body = f"""
   <div class="crumb anno"><a href="../../#creators">CREATORS</a> / @{esc(c.get('handle'))}</div>
   <div class="av" style="background:{AVC[i % 4]};width:64px;height:64px;font-size:26px">{esc(c['name'][:1])}</div>

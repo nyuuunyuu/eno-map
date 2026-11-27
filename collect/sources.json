@@ -1,0 +1,38 @@
+{
+  "_説明": "YouTube自動収集の設定。channels は新着を毎日チェック（優先）、keywords は1日数個ずつ順番に検索。handle が見つからないチャンネルは実行ログに出るので、そのときは id（UC〜）を書く。",
+  "settings": {
+    "max_issues_per_run": 8,
+    "channel_lookback_days": 14,
+    "keyword_lookback_days": 30,
+    "keywords_per_run": 2,
+    "keyword_min_views": 20000,
+    "min_duration_sec": 30,
+    "max_duration_sec": 3600
+  },
+  "channels": [
+    {"id": "UCsDxB-CSMQ0Vu_hTag7-2UQ", "handle": "@marcobucci", "name": "Marco Bucci", "topic_hint": "color"},
+    {"handle": "@ProkoTV", "name": "Proko", "topic_hint": "anatomy"},
+    {"handle": "@SinixDesign", "name": "Sinix Design", "topic_hint": "anatomy"},
+    {"handle": "@LoveLifeDrawing", "name": "Love Life Drawing", "topic_hint": "anatomy"},
+    {"handle": "@DorianIten", "name": "Dorian Iten", "topic_hint": "value"},
+    {"handle": "@FZDSCHOOL", "name": "Feng Zhu Design", "topic_hint": "design"},
+    {"handle": "@AaronBlaise", "name": "Aaron Blaise", "topic_hint": "anatomy"},
+    {"handle": "@MarcBrunet", "name": "Marc Brunet", "topic_hint": "render"},
+    {"handle": "@Sycra", "name": "Sycra", "topic_hint": "form"},
+    {"handle": "@AlphonsoDunn", "name": "Alphonso Dunn", "topic_hint": "tools"}
+  ],
+  "keywords": [
+    {"q": "color theory painting tutorial", "lang": "en", "topic_hint": "color"},
+    {"q": "value study painting tutorial", "lang": "en", "topic_hint": "value"},
+    {"q": "edges in painting tutorial", "lang": "en", "topic_hint": "edge"},
+    {"q": "light and shadow drawing tutorial", "lang": "en", "topic_hint": "light"},
+    {"q": "perspective drawing tutorial", "lang": "en", "topic_hint": "perspective"},
+    {"q": "figure drawing anatomy tutorial", "lang": "en", "topic_hint": "anatomy"},
+    {"q": "drawing basic forms tutorial", "lang": "en", "topic_hint": "form"},
+    {"q": "digital painting rendering tutorial", "lang": "en", "topic_hint": "render"},
+    {"q": "composition design for artists", "lang": "en", "topic_hint": "design"},
+    {"q": "art fundamentals beginner", "lang": "en", "topic_hint": "form"},
+    {"q": "配色 イラスト 解説", "lang": "ja", "topic_hint": "color"},
+    {"q": "人体 描き方 解説", "lang": "ja", "topic_hint": "anatomy"}
+  ]
+}
