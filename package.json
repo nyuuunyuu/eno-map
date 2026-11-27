@@ -2,7 +2,12 @@
   "name": "eno-dokugaku-map",
   "private": true,
   "scripts": {
-    "export-text": "python3 scripts/export_text.py",
+    "export-text": "python scripts/export_text.py",
     "lint": "npm run export-text && textlint lint/"
+  },
+  "devDependencies": {
+    "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.2",
+    "textlint": "^16.1.3",
+    "textlint-rule-preset-ja-technical-writing": "^12.1.0"
   }
 }
