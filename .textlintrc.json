@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "preset-ja-technical-writing": {
+      "ja-no-mixed-period": false,
+      "sentence-length": { "max": 100 },
+      "max-kanji-continuous-len": { "max": 7 },
+      "no-exclamation-question-mark": false
+    },
+    "@textlint-ja/preset-ai-writing": {
+      "ai-tech-writing-guideline": { "severity": "info" }
+    }
+  }
+}

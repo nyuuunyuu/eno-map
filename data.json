@@ -1,0 +1,1134 @@
+{
+ "meta": {
+  "title": "絵の独学マップ",
+  "updated": "2026-11-27",
+  "note": "各動画の内容はキャプションと動画解析にもとづく要約で、発言の書き起こしではありません。再生数・いいね数は2026-11-24〜27時点の表示値です。練習課題はサイト編集部が作成したものです。"
+ },
+ "levels": {
+  "1": "入門",
+  "2": "基礎",
+  "3": "応用"
+ },
+ "topics": [
+  {
+   "id": "form",
+   "name": "形の捉え方",
+   "color": "#8a5a3b",
+   "desc": "細部より先に、大きな形・比率・ブロックで対象をつかむ。全ての土台。",
+   "en": "FORM"
+  },
+  {
+   "id": "perspective",
+   "name": "パース・立体",
+   "color": "#3f6b5c",
+   "desc": "平面に奥行きを作る。消失点、ワイヤーフレームで中身を捉える。",
+   "en": "PERSPECTIVE"
+  },
+  {
+   "id": "value",
+   "name": "明度・彩度・輝度",
+   "color": "#4a4a58",
+   "desc": "色より先に明暗。明度・彩度・コントラストの設計。",
+   "en": "VALUE"
+  },
+  {
+   "id": "edge",
+   "name": "エッジ",
+   "color": "#6b5b7b",
+   "desc": "輪郭の硬さ・柔らかさを使い分けて、リアルさと視線を操る。",
+   "en": "EDGES"
+  },
+  {
+   "id": "color",
+   "name": "色彩理論・配色",
+   "color": "#b5523b",
+   "desc": "色相環、補色、トライアド、配色の比率。",
+   "en": "COLOR"
+  },
+  {
+   "id": "light",
+   "name": "光の表現",
+   "color": "#c8902e",
+   "desc": "カラードッジ、リムライト、目の光など、光を足す技。",
+   "en": "LIGHT"
+  },
+  {
+   "id": "anatomy",
+   "name": "人体・部位",
+   "color": "#9b4f62",
+   "desc": "頭部・手・腕・胴体を、古典メソッドで構造からつかむ。",
+   "en": "ANATOMY"
+  },
+  {
+   "id": "render",
+   "name": "塗り・質感・デジタル",
+   "color": "#2f6f8f",
+   "desc": "描画モード、ブラシ、Procreateの実用テク。",
+   "en": "RENDERING"
+  },
+  {
+   "id": "tools",
+   "name": "画材・道具",
+   "color": "#6f6a4a",
+   "desc": "パステル、カンバス自作など、アナログ画材の話。",
+   "en": "MATERIALS"
+  },
+  {
+   "id": "design",
+   "name": "デザイン基礎",
+   "color": "#365a8c",
+   "desc": "グリッド、三分割、黄金比など、構図とデザインの考え方。",
+   "en": "DESIGN"
+  }
+ ],
+ "route": [
+  {
+   "id": "s1",
+   "name": "STEP 1 形をつかむ",
+   "goal": "細部から描かず、ブロックと比率で形を置けるようになる",
+   "entries": [
+    "f-block",
+    "f-encaje",
+    "f-negative",
+    "f-synthesis",
+    "p-perspective"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "STEP 2 明暗で立体にする",
+   "goal": "白黒だけで立体感と空気感を出せるようになる",
+   "entries": [
+    "v-value",
+    "v-contrast",
+    "f-artschool",
+    "v-bounce",
+    "e-edges",
+    "f-hatching",
+    "p-wireframe"
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "STEP 3 色を理解する",
+   "goal": "色相・明度・彩度を分けて考え、配色を選べるようになる",
+   "entries": [
+    "v-wheel",
+    "v-saturation",
+    "v-chroma",
+    "v-temperature",
+    "c-harmony5",
+    "c-harmony3",
+    "v-value-color",
+    "v-luminance",
+    "c-hue-angle",
+    "v-mixing"
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "STEP 4 人体を構造で描く",
+   "goal": "頭・手・腕を、どの角度でも破綻なく組み立てる",
+   "entries": [
+    "f-loomis",
+    "f-bargue",
+    "f-asaro",
+    "f-bridgman",
+    "a-arm",
+    "x-allaprima",
+    "x-angel"
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "STEP 5 デジタルで仕上げる",
+   "goal": "光・質感・配色設計で作品を一段引き上げる",
+   "entries": [
+    "l-dodge",
+    "l-hardy",
+    "r-hardy-brush",
+    "r-soulcat",
+    "r-mystic",
+    "r-procreate",
+    "r-bg-quick",
+    "c-yasutatsu",
+    "x-sam-water"
+   ]
+  }
+ ],
+ "creators": [
+  {
+   "id": "aquaruloso",
+   "name": "Francisco Lugrin",
+   "handle": "aquaruloso",
+   "url": "https://www.instagram.com/aquaruloso/",
+   "followers": "約8.3万",
+   "lang": "スペイン語",
+   "region": "アルゼンチン",
+   "desc": "画家・美術講師。「色彩理論1分」「技法1分」シリーズが主力。色彩理論の短編が特に強く、次にルーミス・バルグなど古典メソッド。",
+   "style": "描いて見せる1分講座"
+  },
+  {
+   "id": "hardy",
+   "name": "Hardy Fowler",
+   "handle": "hardy_digitalpaintingstudio",
+   "url": "https://www.instagram.com/hardy_digitalpaintingstudio/",
+   "followers": "約18.1万",
+   "lang": "英語",
+   "region": "",
+   "desc": "コンセプトアーティスト兼メンター。デジタルペインティング講師。1つの技に名前を付けて即効性を見せる型が強い。",
+   "style": "名前つきの即効テク"
+  },
+  {
+   "id": "soulcat",
+   "name": "soulcat_doodles",
+   "handle": "soulcat_doodles",
+   "url": "https://www.instagram.com/soulcat_doodles/",
+   "followers": "約14.1万",
+   "lang": "英語",
+   "region": "スイス",
+   "desc": "フリーランスのイラストレーター/アニメーター。Procreate中心で、描画モードを使い倒す塗りが特徴。",
+   "style": "画面録画の塗り工程"
+  },
+  {
+   "id": "debjjlee",
+   "name": "Deb JJ Lee",
+   "handle": "jdebbiel",
+   "url": "https://www.instagram.com/jdebbiel/",
+   "followers": "約18.1万",
+   "lang": "英語",
+   "region": "アメリカ",
+   "desc": "グラフィックノベル『In Limbo』の作家。作品と制作過程が中心で、色彩理論の解説は時々。",
+   "style": "作品＋ときどき理論"
+  },
+  {
+   "id": "procreate975",
+   "name": "Procreate繪畫教程",
+   "handle": "procreate975",
+   "url": "https://www.instagram.com/procreate975/",
+   "followers": "約6,800",
+   "lang": "中国語",
+   "region": "",
+   "desc": "中国語のProcreate実用チュートリアル専門。小規模だが1本ごとの実用度が高い。",
+   "style": "短い実用テク"
+  },
+  {
+   "id": "shahbaz",
+   "name": "Shahbaz Akber",
+   "handle": "shahbazakberali",
+   "url": "https://www.instagram.com/shahbazakberali/",
+   "followers": "約4.8万",
+   "lang": "ヒンディー語＋英語字幕",
+   "region": "",
+   "desc": "グラフィックデザインの基礎を教えるデザイナー。輝度、色相環の角度計算、ロゴグリッド、ポスター構図分析。",
+   "style": "数字で考えるデザイン"
+  },
+  {
+   "id": "minjun",
+   "name": "Park Minjun（박민준）",
+   "handle": "minjun_t",
+   "url": "https://www.instagram.com/minjun_t/",
+   "followers": "約1.0万",
+   "lang": "韓国語",
+   "region": "韓国",
+   "desc": "韓国の絵画講師。ワイヤーフレームで立体の中身を捉える解説。",
+   "style": "構造の見える化"
+  },
+  {
+   "id": "yasutatsu",
+   "name": "やすたつ",
+   "handle": "yasutatsu_",
+   "url": "",
+   "followers": "",
+   "lang": "日本語",
+   "region": "日本",
+   "desc": "日本のイラストレーター。このサイトでは作品の配色を数値化して分析した対象。",
+   "style": "分析対象"
+  },
+  {
+   "id": "angelganev",
+   "name": "Angel Ganev",
+   "handle": "angelganev",
+   "url": "https://www.instagram.com/angelganev/",
+   "followers": "約138.6万",
+   "lang": "英語",
+   "region": "",
+   "desc": "肖像画の指導者（Doodle Warriors創設者）。フォロワーの絵を画面分割で添削する「Can We Improve This Drawing?」が名物。",
+   "style": "他人の絵を直す"
+  },
+  {
+   "id": "samdoesarts",
+   "name": "Sam Yang",
+   "handle": "samdoesarts",
+   "url": "https://www.instagram.com/samdoesarts/",
+   "followers": "約236万",
+   "lang": "英語",
+   "region": "",
+   "desc": "イラスト制作過程とチュートリアル。本格的な講座はPatreon中心。",
+   "style": "制作過程タイムラプス"
+  },
+  {
+   "id": "sinix",
+   "name": "Sinix",
+   "handle": "sinixdesign",
+   "url": "https://www.instagram.com/sinixdesign/",
+   "followers": "約18.1万",
+   "lang": "英語",
+   "region": "",
+   "desc": "ゲームアート講師。デジタルペインティングの基礎とデザイン寄りの解説。本拠地はYouTube/Twitch。",
+   "style": "YouTube中心（未収録）"
+  },
+  {
+   "id": "moderndayjames",
+   "name": "Modern Day James",
+   "handle": "moderndayjames",
+   "url": "https://www.instagram.com/moderndayjames/",
+   "followers": "約8.7万",
+   "lang": "英語",
+   "region": "",
+   "desc": "アニメーションディレクター。YouTubeでパース・解剖学の基礎講座で知られる。",
+   "style": "YouTube中心（未収録）"
+  }
+ ],
+ "entries": [
+  {
+   "id": "f-block",
+   "title": "ブロッキング：まず幾何形の体積で置く",
+   "topic": "form",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "",
+   "stats": "19.2万回",
+   "points": [
+    "細部から入らず、対象を単純な幾何形の体積としてまず置く",
+    "猫・梨・瓶・急須から人体・馬・頭蓋まで同じ考え方で通用する"
+   ],
+   "practice": "身の回りの物を3つ選び、各1分で箱・円柱・球だけで描く。細部は禁止。",
+   "tags": [
+    "ブロッキング",
+    "古典"
+   ]
+  },
+  {
+   "id": "f-encaje",
+   "title": "エンカヘ：直線と比率で形をはめ込む",
+   "topic": "form",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "",
+   "stats": "15.8万回",
+   "points": [
+    "歪みなく対象を描くための最重要スキルとして紹介",
+    "曲線も直線に置き換え、各部の比率関係で形を単純化する"
+   ],
+   "practice": "マグカップを直線だけで描き、高さ:幅の比を測ってから描き直す。",
+   "tags": [
+    "比率",
+    "古典"
+   ]
+  },
+  {
+   "id": "f-negative",
+   "title": "ネガティブスペースから描く",
+   "topic": "form",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "",
+   "stats": "1.1万いいね",
+   "points": [
+    "対象そのものではなく、周りの余白の形を見て描く",
+    "まずモデル全体の姿勢を観察するところから入る"
+   ],
+   "practice": "椅子の脚のあいだの「すき間」だけを塗りつぶして描き、椅子を浮かび上がらせる。",
+   "tags": [
+    "観察"
+   ]
+  },
+  {
+   "id": "f-synthesis",
+   "title": "シンセシス（統合）：形を要約する",
+   "topic": "form",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "",
+   "stats": "",
+   "points": [
+    "形を要約して捉え直す技法"
+   ],
+   "practice": "写真の人物を、10本以内の線で要約して描く。",
+   "tags": [
+    "観察"
+   ]
+  },
+  {
+   "id": "f-hatching",
+   "title": "クロスハッチング",
+   "topic": "form",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DT9SZCpDEeI/",
+   "stats": "12.9万回",
+   "points": [
+    "交差する線を重ねて体積と明度を作る古典技法"
+   ],
+   "practice": "5段階のグレースケールを、線の重ね方だけで作る。",
+   "tags": [
+    "線",
+    "明度",
+    "古典"
+   ]
+  },
+  {
+   "id": "f-artschool",
+   "title": "美術学校式の陰影 3ステップ",
+   "topic": "value",
+   "level": 2,
+   "creator": "hardy",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DJMb4qRR70M/",
+   "stats": "108.5万回",
+   "points": [
+    "(1) 柔らかくノイズのある影の形を置いて形を定義する",
+    "(2) 影と光の境目に少し濃いグレーを入れてコアシャドウにする",
+    "(3) 線画に立体感を与える。筋肉の腕・脚・頭で実演"
+   ],
+   "practice": "球と円柱を、影の形→コアシャドウ→仕上げの3レイヤーに分けて描く。",
+   "tags": [
+    "陰影",
+    "コアシャドウ"
+   ]
+  },
+  {
+   "id": "p-perspective",
+   "title": "遠近法：アイソメトリックと線遠近法",
+   "topic": "perspective",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DUhM69kEZgk/",
+   "stats": "42.5万回／4.6万いいね",
+   "points": [
+    "パース＝平面に奥行きと3次元空間を表す技術",
+    "平行線が平行なままのアイソメトリックと、消失点へ集まる線遠近法を対比"
+   ],
+   "practice": "同じ箱を、アイソメトリックと1点透視の2通りで描き比べる。",
+   "tags": [
+    "パース",
+    "消失点"
+   ]
+  },
+  {
+   "id": "p-wireframe",
+   "title": "ワイヤーフレームで中身を捉える",
+   "topic": "perspective",
+   "level": 2,
+   "creator": "minjun",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/Df_0Jd3TPSJ/",
+   "stats": "",
+   "points": [
+    "立体を描く前に、軽い構築線で体積と内部構造をつかむ",
+    "バナナの立体描画で実演"
+   ],
+   "practice": "バナナ（なければ果物）を、断面の楕円を3つ入れたワイヤーフレームで描く。",
+   "tags": [
+    "立体",
+    "構造"
+   ]
+  },
+  {
+   "id": "v-value",
+   "title": "明度（El valor）",
+   "topic": "value",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DTwZ7y-DJRn/",
+   "url2": "https://www.instagram.com/reel/Dc2STblM71X/",
+   "stats": "20.4万回×2本",
+   "points": [
+    "色の3属性のひとつとしての明度を解説"
+   ],
+   "practice": "好きな絵を白黒にして、明・中・暗の3段階に塗り分けてみる。",
+   "tags": [
+    "明度",
+    "色彩理論1分"
+   ]
+  },
+  {
+   "id": "v-contrast",
+   "title": "コントラスト：線は存在しない",
+   "topic": "value",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DUCa6daDJxI/",
+   "stats": "38.3万回",
+   "points": [
+    "「現実には線は存在せず、あるのはコントラストの差だけ」という考え方から始まる",
+    "明度・色相などコントラストの種類を挙げる"
+   ],
+   "practice": "線を一切使わず、面の明暗差だけでリンゴを描く。",
+   "tags": [
+    "コントラスト",
+    "色彩理論1分"
+   ]
+  },
+  {
+   "id": "v-bounce",
+   "title": "反射光で影に体積を持たせる",
+   "topic": "value",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DURwMEXEVEr/",
+   "stats": "",
+   "points": [
+    "影が平たく見える原因と、反射光で影に体積を持たせる考え方"
+   ],
+   "practice": "白い紙の上の球を描き、影の中に床からの反射光を入れる。",
+   "tags": [
+    "反射光",
+    "陰影"
+   ]
+  },
+  {
+   "id": "e-edges",
+   "title": "4種類のエッジ",
+   "topic": "edge",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/Df5zD01h8OU/",
+   "url2": "https://www.instagram.com/reel/Df0ius8slKF/",
+   "stats": "7.2万回＋10.2万回",
+   "points": [
+    "鋭い・硬い・柔らかい・消えた（ロスト）の4種",
+    "明度のエッジを意識すると上達に直結する、という回もある"
+   ],
+   "practice": "1枚の静物画の中に4種類のエッジをすべて入れ、どこに使ったか印をつける。",
+   "tags": [
+    "エッジ"
+   ]
+  },
+  {
+   "id": "v-wheel",
+   "title": "色相環という道具",
+   "topic": "color",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DUHb3QCkaWf/",
+   "stats": "",
+   "points": [
+    "色の関係を整理し、調和とコントラストを考えるための道具として色相環を使う"
+   ],
+   "practice": "12色の色相環を自分で塗って作る。",
+   "tags": [
+    "色相環",
+    "色彩理論1分"
+   ]
+  },
+  {
+   "id": "v-saturation",
+   "title": "彩度：影は「黒を混ぜる」のではない",
+   "topic": "color",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DTzIIwYjM1J/",
+   "stats": "27.9万回",
+   "points": [
+    "彩度＝色の鮮やかさ",
+    "影は黒を混ぜて暗くするのではなく、彩度が落ちると考える"
+   ],
+   "practice": "赤いリンゴの影を、黒を混ぜた版と彩度を落とした版で塗り比べる。",
+   "tags": [
+    "彩度",
+    "色彩理論1分"
+   ]
+  },
+  {
+   "id": "v-chroma",
+   "title": "クロマ（トーン）",
+   "topic": "color",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DT1ZLn5ER9w/",
+   "stats": "",
+   "points": [
+    "色相・彩度・明度と並ぶ色の性質としてのクロマ"
+   ],
+   "practice": "1色を選び、明度を変えずに鮮やかさだけを5段階に変える。",
+   "tags": [
+    "クロマ",
+    "色彩理論1分"
+   ]
+  },
+  {
+   "id": "v-temperature",
+   "title": "色の温度は相対的",
+   "topic": "color",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DUE2_4OkVv0/",
+   "stats": "35.7万回",
+   "points": [
+    "暖色・寒色は絶対ではなく、周りの色との関係で変わる"
+   ],
+   "practice": "同じ紫を、オレンジの隣と青の隣に置いて見え方を比べる。",
+   "tags": [
+    "色温度",
+    "色彩理論1分"
+   ]
+  },
+  {
+   "id": "c-harmony5",
+   "title": "5つの色彩調和",
+   "topic": "color",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DVCu_t9DAm2/",
+   "url2": "https://www.instagram.com/reel/DcZhm_ax-rI/",
+   "stats": "62.1万回（チャンネル1位）",
+   "points": [
+    "補色（赤×緑、青×オレンジ、黄×紫）",
+    "類似色（青・緑・黄など隣同士）",
+    "トライアド（色相環を三等分した3色）を含む5種の調和"
+   ],
+   "practice": "同じ線画を3枚コピーし、補色・類似色・トライアドで塗り分ける。",
+   "tags": [
+    "配色",
+    "補色",
+    "トライアド",
+    "色彩理論1分"
+   ]
+  },
+  {
+   "id": "c-harmony3",
+   "title": "いつも上手くいく3つのカラーパレット",
+   "topic": "color",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DL8rlXiRq62/",
+   "stats": "13.5万回",
+   "points": [
+    "アナログ（類似色）：色相環で隣り合う色。暖色まとめなど",
+    "トライアド：色相環を3等分した3色",
+    "スプリット・コンプリメンタリー：1色と、その補色の両隣2色を合わせる"
+   ],
+   "practice": "好きな映画のワンシーンを選び、3パターンのどれに当たるか分析する。",
+   "tags": [
+    "配色",
+    "スプリットコンプリメンタリー"
+   ]
+  },
+  {
+   "id": "v-value-color",
+   "title": "色を明度で見る（同じ明度はチカチカする）",
+   "topic": "value",
+   "level": 2,
+   "creator": "debjjlee",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/Dcq5HNIhuo9/",
+   "stats": "",
+   "points": [
+    "白や青グレーに見えるものが、実は明度の近い補色の集まりでできていることがある",
+    "同じ明度で色相が違う色を隣に置くとチカチカした緊張が生まれ、明度が違えばコントラストが生まれる",
+    "確認方法：グレースケール表示にして、カラフルな部分が同じグレーに読めれば明度が揃っている",
+    "モネやスーラなど印象派もこの効果を使った。使いすぎには注意"
+   ],
+   "practice": "グレースケールで同じ明度になる赤と緑を作り、隣に並べてみる。",
+   "tags": [
+    "明度",
+    "印象派",
+    "グレースケール"
+   ]
+  },
+  {
+   "id": "v-luminance",
+   "title": "輝度と「0.4ルール」",
+   "topic": "value",
+   "level": 3,
+   "creator": "shahbaz",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/Ddwg-1Xq45I/",
+   "stats": "",
+   "points": [
+    "輝度＝色がどれだけ明るく見えるかを0（黒）〜1（白）で表す数値。緑の重みが最も大きい（0.2126R＋0.7152G＋0.0722B）",
+    "2色の輝度差が0.4以下だとコントラストが弱く、色同士がなじんでしまう",
+    "紫背景#4D22B2×白文字でコントラスト比9.6:1の実演"
+   ],
+   "practice": "自分の絵の主役と背景の色を取り出し、輝度差が0.4を超えているか測る。",
+   "tags": [
+    "輝度",
+    "コントラスト",
+    "WCAG",
+    "数値"
+   ],
+   "tools": [
+    {
+     "name": "Siege Media Contrast Ratio",
+     "url": "https://www.siegemedia.com/contrast-ratio"
+    }
+   ]
+  },
+  {
+   "id": "c-hue-angle",
+   "title": "色相環を角度で考える",
+   "topic": "color",
+   "level": 3,
+   "creator": "shahbaz",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/De6KRiQKEww/",
+   "stats": "",
+   "points": [
+    "色相を角度で捉え、180度足すと補色になる（例：赤6度→シアン186度）",
+    "トライアドも角度で求められる"
+   ],
+   "practice": "好きな色のHSVの色相値を調べ、+120度・+240度の色でトライアドを作る。",
+   "tags": [
+    "色相環",
+    "数値",
+    "トライアド"
+   ]
+  },
+  {
+   "id": "v-mixing",
+   "title": "色合わせ：狙った色に寄せる手順",
+   "topic": "color",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DUzgAisDBrN/",
+   "stats": "",
+   "points": [
+    "原色の混色から、色相・明度・彩度を順に正しい方向へ寄せていく"
+   ],
+   "practice": "写真から3色を選び、色相→明度→彩度の順で混色して合わせる。",
+   "tags": [
+    "混色",
+    "アナログ"
+   ]
+  },
+  {
+   "id": "c-yasutatsu",
+   "title": "やすたつの配色を数値で分析する",
+   "topic": "color",
+   "level": 3,
+   "creator": "yasutatsu",
+   "platform": "分析",
+   "url": "",
+   "stats": "",
+   "points": [
+    "画面全体を緑〜シアンの濁った色で染め、白・黒・肌色までその色に寄せる",
+    "真逆の赤〜橙だけを小さく強く差す",
+    "1枚ごとに主な色相軸は1つだけ。基調色は彩度10〜30%のくすんだ色が約60%",
+    "配分の目安は 70%（土台）/25%（補助）/5%（差し色）"
+   ],
+   "practice": "自分の絵を「土台70・補助25・差し色5」に塗り直してみる。",
+   "tags": [
+    "配色",
+    "比率",
+    "作品分析"
+   ]
+  },
+  {
+   "id": "l-dodge",
+   "title": "レイヤー1枚で光感を出す（カラードッジ）",
+   "topic": "light",
+   "level": 2,
+   "creator": "procreate975",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/De_qValxNT3/",
+   "stats": "1.1万いいね",
+   "points": [
+    "イラストの上に新規レイヤー→黒で塗りつぶす→合成モードをカラードッジ（覆い焼きカラー）に",
+    "薄いピンク、次に青を柔らかいエアブラシで光らせたい所に軽くなぞる",
+    "クリスタでは「覆い焼きカラー」を使う（「覆い焼き（発光）」は効果が強め）"
+   ],
+   "practice": "過去の絵1枚にこの手順で光を足し、ビフォーアフターを並べる。",
+   "tags": [
+    "Procreate",
+    "クリスタ",
+    "描画モード",
+    "光"
+   ]
+  },
+  {
+   "id": "l-hardy",
+   "title": "Hardy Fowlerの光の技（キャノピー光・目の光）",
+   "topic": "light",
+   "level": 3,
+   "creator": "hardy",
+   "platform": "Instagram",
+   "url": "",
+   "stats": "121.9万回ほか",
+   "points": [
+    "キャノピー光：木漏れ日状の光をカラードッジで背景に入れ、すぐにドラマを出す",
+    "目のジュエル・ライティング：目に宝石のような光を入れる（89.8万回）",
+    "バレー・ハイライト（65.9万回）"
+   ],
+   "practice": "背景画に木漏れ日の光を3か所だけ入れる。入れすぎないこと。",
+   "tags": [
+    "光",
+    "目",
+    "カラードッジ"
+   ]
+  },
+  {
+   "id": "r-hardy-brush",
+   "title": "質感ブラシ：色の揺らぎと繰り返し形",
+   "topic": "render",
+   "level": 3,
+   "creator": "hardy",
+   "platform": "Instagram",
+   "url": "",
+   "stats": "214.2万回（チャンネル1位）",
+   "points": [
+    "カラーダイナミクスのジッター約5%で、筆に色の揺らぎを持たせる",
+    "同じ形の繰り返しで質感を作るカスタムブラシ（209.7万回）",
+    "毛並み（149.8万回）、羽根（64.2万回）"
+   ],
+   "practice": "ジッター0%と5%のブラシで同じ面を塗り比べる。",
+   "tags": [
+    "ブラシ",
+    "質感",
+    "毛"
+   ]
+  },
+  {
+   "id": "r-soulcat",
+   "title": "描画モードを使い倒す塗り",
+   "topic": "render",
+   "level": 3,
+   "creator": "soulcat",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DdCNWLSs8rc/",
+   "stats": "17.2万いいね",
+   "points": [
+    "線画レイヤーに「差の絶対値」、下にベタ塗り＋アルファロック、質感ブラシの重ねがけ",
+    "カラーバランスでハイライトをシアン寄り、影を暖色寄りに",
+    "線画に除算・加算を重ね、目にはテクスチャブラシとガンマ調整。金の装飾やリムライトも",
+    "本人いわく「いろいろ投げつけて、良く見えるまで調整しているだけ」"
+   ],
+   "practice": "ハイライト=寒色、影=暖色のカラーバランス調整だけを1枚に試す。",
+   "tags": [
+    "Procreate",
+    "描画モード",
+    "リムライト"
+   ]
+  },
+  {
+   "id": "r-mystic",
+   "title": "神秘的なブラシストローク",
+   "topic": "render",
+   "level": 3,
+   "creator": "soulcat",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/Dair4X0MmVe/",
+   "stats": "",
+   "points": [
+    "完成イラストの上に新規レイヤーを作り、中間グレーを低い不透明度で置くところから始める"
+   ],
+   "practice": "完成した絵に、不透明度20%以下のストロークだけで雰囲気を足す。",
+   "tags": [
+    "Procreate",
+    "ブラシ"
+   ]
+  },
+  {
+   "id": "r-procreate",
+   "title": "スマッジ（指先）ブラシの正しい使い方",
+   "topic": "render",
+   "level": 2,
+   "creator": "procreate975",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DfEzH6oRCcZ/",
+   "stats": "",
+   "points": [
+    "初期設定のままだと、小さく使うと汚れ、大きく使うと色が消える",
+    "なめらかに混ぜるための設定と使い方を実演"
+   ],
+   "practice": "2色のグラデーションを、スマッジだけできれいにつなぐ。",
+   "tags": [
+    "Procreate",
+    "ブラシ"
+   ]
+  },
+  {
+   "id": "r-bg-quick",
+   "title": "背景を手早く作る",
+   "topic": "render",
+   "level": 2,
+   "creator": "procreate975",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DewHSozx9s7/",
+   "stats": "",
+   "points": [
+    "青い長方形2枚の配置調整から始める、背景の時短テク"
+   ],
+   "practice": "長方形3枚以内で空と地面の背景を5分で作る。",
+   "tags": [
+    "Procreate",
+    "背景",
+    "時短"
+   ]
+  },
+  {
+   "id": "r-canvas-size",
+   "title": "依頼仕事のキャンバスサイズ目安",
+   "topic": "render",
+   "level": 1,
+   "creator": "procreate975",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/De9AGUlxz1F/",
+   "stats": "",
+   "points": [
+    "依頼仕事で必要なピクセル寸法の具体例を挙げる"
+   ],
+   "practice": "よく描く用途（SNSアイコン・ポスター等）のサイズを自分用に一覧にする。",
+   "tags": [
+    "Procreate",
+    "仕事"
+   ]
+  },
+  {
+   "id": "f-loomis",
+   "title": "ルーミスメソッド：頭部の組み立て",
+   "topic": "anatomy",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DV2CdAbibM6/",
+   "stats": "35.4万回",
+   "points": [
+    "アンドリュー・ルーミスの頭部構築法",
+    "頭蓋の作例から、どの角度でも比率が崩れない頭の組み立てを1分で追う"
+   ],
+   "practice": "球＋側面カットの頭部を、正面・3/4・あおりの3角度で描く。",
+   "tags": [
+    "頭部",
+    "古典",
+    "ルーミス"
+   ]
+  },
+  {
+   "id": "f-bargue",
+   "title": "バルグメソッド：手・目・腕・口と鼻",
+   "topic": "anatomy",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DX989mYJwjo/",
+   "stats": "25.0万回",
+   "points": [
+    "19世紀シャルル・バルグのドローイング教本。幾何形への単純化→細部の順で、線を写すのではなく形を理解する",
+    "手：まず1つの塊として捉え、長細い形と体への傾きを見る",
+    "目：縦横のガイド軸を引き、角度と比率を比べる"
+   ],
+   "practice": "自分の手を、塊1つ→指のブロック→細部の3段階で描く。",
+   "tags": [
+    "手",
+    "目",
+    "古典",
+    "バルグ"
+   ]
+  },
+  {
+   "id": "f-bridgman",
+   "title": "ブリッジマン・メソッド",
+   "topic": "anatomy",
+   "level": 3,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "",
+   "stats": "",
+   "points": [
+    "ジョージ・ブリッジマンの人体構築。体を塊と構造で捉える"
+   ],
+   "practice": "胴体を胸郭・骨盤の2つの箱で描き、ひねりを加える。",
+   "tags": [
+    "人体",
+    "古典"
+   ]
+  },
+  {
+   "id": "f-asaro",
+   "title": "アサロ・ヘッド：顔を面で捉える",
+   "topic": "anatomy",
+   "level": 3,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "",
+   "stats": "",
+   "points": [
+    "頭部を平面（プレーン）の集まりとして捉え、顔の面構造を学ぶ"
+   ],
+   "practice": "顔写真に、光の当たる面の境目を直線で描き込む。",
+   "tags": [
+    "頭部",
+    "面"
+   ]
+  },
+  {
+   "id": "a-arm",
+   "title": "解剖学1分：腕",
+   "topic": "anatomy",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DdaeecrAJhe/",
+   "stats": "1万いいね",
+   "points": [
+    "腕を単純化して捉える。胴体と骨盤の回もある"
+   ],
+   "practice": "腕を円柱2本＋関節の球で描き、曲げた状態を3ポーズ描く。",
+   "tags": [
+    "腕",
+    "解剖"
+   ]
+  },
+  {
+   "id": "x-allaprima",
+   "title": "アッラ・プリマの肖像",
+   "topic": "anatomy",
+   "level": 3,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DZJKFBBxRZg/",
+   "stats": "22.5万回",
+   "points": [
+    "大きな光と影の塊から入る",
+    "細部から描き始めると全体が崩れる"
+   ],
+   "practice": "肖像を30分で、最初の10分は光と影の2色だけで描く。",
+   "tags": [
+    "肖像",
+    "油彩"
+   ]
+  },
+  {
+   "id": "x-angel",
+   "title": "Can We Improve This Drawing?（添削）",
+   "topic": "anatomy",
+   "level": 2,
+   "creator": "angelganev",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/C9P1G--NREk/",
+   "stats": "86万いいね超の回あり",
+   "points": [
+    "フォロワーの絵を画面分割で添削する形式",
+    "影の改善などがテーマ"
+   ],
+   "practice": "1か月前の自分の絵を、隣で描き直して比べる。",
+   "tags": [
+    "添削",
+    "肖像"
+   ]
+  },
+  {
+   "id": "x-sam-water",
+   "title": "水の表現（制作過程タイムラプス）",
+   "topic": "light",
+   "level": 3,
+   "creator": "samdoesarts",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/Ch2YMhzOqXc/",
+   "stats": "17.5万いいね",
+   "points": [
+    "岩場とターコイズの水、光と反射の色の置き方を見られる"
+   ],
+   "practice": "水面だけを、暗い色→反射→ハイライトの順で描く。",
+   "tags": [
+    "水",
+    "反射",
+    "タイムラプス"
+   ]
+  },
+  {
+   "id": "m-pastel",
+   "title": "ソフトパステル画法",
+   "topic": "tools",
+   "level": 2,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DP4tSfMCdgM/",
+   "stats": "15.9万回",
+   "points": [
+    "山の風景・犬の肖像・静物でソフトパステルを実演"
+   ],
+   "practice": "パステル（なければデジタルのパステルブラシ）で風景を1枚。",
+   "tags": [
+    "パステル",
+    "アナログ"
+   ]
+  },
+  {
+   "id": "t-canvas-frame",
+   "title": "カンバスの木枠を自作する",
+   "topic": "tools",
+   "level": 1,
+   "creator": "aquaruloso",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DABYncERp2P/",
+   "stats": "21.4万回",
+   "points": [
+    "既製品は高いので自作する",
+    "材料：巻尺、マイターソー、木工用ボンド、松材、ステープルガン、生綿布"
+   ],
+   "practice": "必要な材料と費用を書き出し、既製品と比べる。",
+   "tags": [
+    "カンバス",
+    "アナログ",
+    "DIY"
+   ]
+  },
+  {
+   "id": "d-logo-grid",
+   "title": "ロゴデザインの4つのグリッド",
+   "topic": "design",
+   "level": 2,
+   "creator": "shahbaz",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DgCJIEpKuhs/",
+   "stats": "",
+   "points": [
+    "プロのロゴがグリッドで設計される理由と、4種類のグリッド"
+   ],
+   "practice": "円のグリッドだけを使って、自分のイニシャルのロゴを作る。",
+   "tags": [
+    "ロゴ",
+    "グリッド"
+   ]
+  },
+  {
+   "id": "d-poster",
+   "title": "ポスター構図：三分割と黄金比",
+   "topic": "design",
+   "level": 2,
+   "creator": "shahbaz",
+   "platform": "Instagram",
+   "url": "https://www.instagram.com/reel/DfwMTZVqPLp/",
+   "stats": "",
+   "points": [
+    "映画ポスターを例に、三分割法と黄金比による構図を解説"
+   ],
+   "practice": "好きなポスターに三分割線を引き、主役がどこに置かれているか確かめる。",
+   "tags": [
+    "構図",
+    "三分割",
+    "黄金比"
+   ]
+  }
+ ]
+}

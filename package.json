@@ -1,0 +1,8 @@
+{
+  "name": "eno-dokugaku-map",
+  "private": true,
+  "scripts": {
+    "export-text": "python3 scripts/export_text.py",
+    "lint": "npm run export-text && textlint lint/"
+  }
+}
