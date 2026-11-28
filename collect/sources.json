@@ -1,5 +1,5 @@
 {
-  "_説明": "YouTube自動収集の設定。channels は新着を毎日チェック（優先）、keywords は1日数個ずつ順番に検索。handle が見つからないチャンネルは実行ログに出るので、そのときは id（UC〜）を書く。",
+  "_説明": "YouTube自動収集の設定。channels は新着を毎日チェック（優先）、keywords は1日数個ずつ順番に検索。handle が見つからないチャンネルは実行ログに出るので、そのときは id（UC〜）を書く。 チャンネルは --check で確認済みのIDで固定（2026-11-28）。追加するときも --check で名前と登録者数を確かめてから。",
   "settings": {
     "max_issues_per_run": 8,
     "channel_lookback_days": 14,
@@ -11,15 +11,13 @@
   },
   "channels": [
     {"id": "UCsDxB-CSMQ0Vu_hTag7-2UQ", "handle": "@marcobucci", "name": "Marco Bucci", "topic_hint": "color"},
-    {"handle": "@ProkoTV", "name": "Proko", "topic_hint": "anatomy"},
-    {"handle": "@SinixDesign", "name": "Sinix Design", "topic_hint": "anatomy"},
-    {"handle": "@LoveLifeDrawing", "name": "Love Life Drawing", "topic_hint": "anatomy"},
-    {"handle": "@DorianIten", "name": "Dorian Iten", "topic_hint": "value"},
-    {"handle": "@FZDSCHOOL", "name": "Feng Zhu Design", "topic_hint": "design"},
-    {"handle": "@AaronBlaise", "name": "Aaron Blaise", "topic_hint": "anatomy"},
-    {"handle": "@MarcBrunet", "name": "Marc Brunet", "topic_hint": "render"},
-    {"handle": "@Sycra", "name": "Sycra", "topic_hint": "form"},
-    {"handle": "@AlphonsoDunn", "name": "Alphonso Dunn", "topic_hint": "tools"}
+    {"id": "UClM2LuQ1q5WEc23462tQzBg", "handle": "@ProkoTV", "name": "Proko", "topic_hint": "anatomy"},
+    {"id": "UCUQTqWAaSzhAKRanOpes1nA", "handle": "@SinixDesign", "name": "Sinix Design", "topic_hint": "anatomy"},
+    {"id": "UCA9o111IH1VD8Kxz0YLn8_A", "handle": "@LoveLifeDrawing", "name": "Love Life Drawing", "topic_hint": "anatomy"},
+    {"id": "UC8Uc-ANlI29P3ToY6EduSqQ", "handle": "@DorianIten", "name": "Dorian Iten", "topic_hint": "value"},
+    {"id": "UCbdyjrrJAjDIACjCsjAGFAA", "handle": "@FZDSCHOOL", "name": "Feng Zhu Design", "topic_hint": "design"},
+    {"id": "UC5dyu9y0EV0cSvGtbBtHw_w", "handle": "@Sycra", "name": "Sycra", "topic_hint": "form"},
+    {"id": "UCoBapgfK_m6G7airg1rdn8w", "handle": "@AlphonsoDunn", "name": "Alphonso Dunn", "topic_hint": "tools"}
   ],
   "keywords": [
     {"q": "color theory painting tutorial", "lang": "en", "topic_hint": "color"},
