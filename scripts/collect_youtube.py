@@ -12,7 +12,7 @@
 
 APIの使用量（1日の上限 10,000）:
   チャンネル新着 = 1チャンネル約2、キーワード検索 = 1回100、動画詳細 = 50本ごとに1
-  → 初期設定（10チャンネル＋キーワード2個）で1日約220。
+  → 初期設定（8チャンネル＋キーワード2個＋人気講座6個）で1日約820。
 """
 import datetime as dt
 import json
@@ -94,9 +94,14 @@ def channel_recent(info, since):
     return ids
 
 
-def keyword_search(kw, since):
-    res = yt("search", part="id", type="video", q=kw["q"], maxResults=15, order="relevance",
-             publishedAfter=since, relevanceLanguage=kw.get("lang", "en"), safeSearch="strict")
+def keyword_search(kw, since=None, order="relevance", max_results=15):
+    params = dict(part="id", type="video", q=kw["q"], maxResults=max_results, order=order,
+                  relevanceLanguage=kw.get("lang", "en"), safeSearch="strict")
+    if since:
+        params["publishedAfter"] = since
+    if kw.get("region"):
+        params["regionCode"] = kw["region"]
+    res = yt("search", **params)
     return [it["id"]["videoId"] for it in res.get("items", [])]
 
 
@@ -129,6 +134,19 @@ def fmt_subs(n):
     return f"約{n:,}"
 
 
+def vstats(v):
+    """再生数・高評価数・高評価率（高評価÷再生数）。高評価が非公開の動画は likes=None。"""
+    st = v.get("statistics", {})
+    views = int(st.get("viewCount", 0) or 0)
+    likes = int(st["likeCount"]) if st.get("likeCount") is not None else None
+    rate = (likes / views) if (likes is not None and views) else None
+    return views, likes, rate
+
+
+def fmt_rate(rate):
+    return f"高評価{rate * 100:.1f}%" if rate is not None else "高評価非公開"
+
+
 def fmt_dur(sec):
     return f"{sec // 60}:{sec % 60:02d}"
 
@@ -158,7 +176,7 @@ def known_creators():
 def issue_body(v, src, ch_info):
     sn, st = v["snippet"], v.get("statistics", {})
     vid = v["id"]
-    views = int(st.get("viewCount", 0) or 0)
+    views, likes, rate = vstats(v)
     sec = iso_duration(v["contentDetails"]["duration"])
     desc = re.sub(r"\s+", " ", sn.get("description", "")).strip()
     if len(desc) > 200:
@@ -174,6 +192,9 @@ def issue_body(v, src, ch_info):
         "channel_subs": fmt_subs(ch_info["subs"]) if ch_info else "",
         "published": sn["publishedAt"][:10],
         "views": fmt_views(views),
+        "likes": likes,
+        "like_rate": fmt_rate(rate),
+        "comments": int(st.get("commentCount", 0) or 0),
         "duration": fmt_dur(sec),
         "lang": sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "",
         "source": src["label"],
@@ -182,7 +203,7 @@ def issue_body(v, src, ch_info):
     return f"""[![thumbnail]({thumb})](https://www.youtube.com/watch?v={vid})
 
 **{sn['title']}**
-{sn['channelTitle']} · {meta['views']} · {meta['duration']} · {meta['published']}
+{sn['channelTitle']} · {meta['views']} · 👍{likes if likes is not None else '非公開'}（{meta['like_rate']}） · 💬{meta['comments']} · {meta['duration']} · {meta['published']}
 ▶ https://www.youtube.com/watch?v={vid}
 
 > {desc}
@@ -260,13 +281,28 @@ def main():
             errors += 1
             print(f"::warning::検索失敗 {kw['q']}: {e}")
 
+    # 3) 世界中の人気講座（投稿日を問わず再生数の多い順。日替わりで数個）
+    pop = cfg.get("popular") or {}
+    pq = pop.get("queries") or []
+    pn = min(pop.get("per_run", 0), len(pq))
+    pstart = (now.timetuple().tm_yday * pn) % max(len(pq), 1)
+    for kw in [pq[(pstart + i) % len(pq)] for i in range(pn)]:
+        calls += 1
+        try:
+            for vid in keyword_search(kw, order="viewCount", max_results=25):
+                picked.append((vid, {"label": f"人気講座：{kw['q']}", "topic_hint": kw.get("topic_hint", ""),
+                                     "priority": 2}))
+        except RuntimeError as e:
+            errors += 1
+            print(f"::warning::検索失敗 {kw['q']}: {e}")
+
     # APIが1回も成功しなかったら、緑のまま終わらず失敗（赤）にする
     if calls and errors == calls:
         print("::error::YouTube APIへの呼び出しがすべて失敗しました。APIキー（YOUTUBE_API_KEY）と、"
               "Google Cloudで YouTube Data API v3 が有効か・キーの「APIの制限」を確認してください。")
         sys.exit(1)
 
-    # 3) 重複・既知を除いて詳細を取得
+    # 4) 重複・既知を除いて詳細を取得
     seen = known_video_ids()
     uniq = {}
     for vid, src in picked:
@@ -280,34 +316,44 @@ def main():
         if not v:
             continue
         sec = iso_duration(v["contentDetails"]["duration"])
-        views = int(v.get("statistics", {}).get("viewCount", 0) or 0)
+        views, likes, rate = vstats(v)
         if not (s["min_duration_sec"] <= sec <= s["max_duration_sec"]):
             continue
         if v["snippet"].get("liveBroadcastContent") != "none":
             continue
         if src["priority"] == 1 and views < s["keyword_min_views"]:
             continue
-        cands.append((src["priority"], -views, vid, src, v))
+        if src["priority"] == 2 and views < pop.get("min_views", 100000):
+            continue
+        # 新着（priority 0）は再生がまだ少ないので率で落とさない。検索結果は高評価率の低いものを除く
+        if src["priority"] >= 1 and rate is not None and rate < s.get("min_like_rate", 0):
+            continue
+        # 並び順：新着は再生数、検索・人気講座は高評価の数（非公開なら再生数×2%とみなす）
+        key = views if src["priority"] == 0 else (likes if likes is not None else views * 0.02)
+        cands.append((src["priority"], -key, vid, src, v))
     cands.sort()
-    cands = cands[: s["max_issues_per_run"]]
+    cands = ([c for c in cands if c[0] < 2][: s["max_issues_per_run"]]
+             + [c for c in cands if c[0] == 2][: pop.get("max_issues", 0)])
 
     print(f"候補 {len(cands)} 件（収集 {len(picked)} → 新規 {len(uniq)}）")
     if dry:
         for _, _, vid, src, v in cands:
-            print(f"- {v['snippet']['title']} / {v['snippet']['channelTitle']} / {src['label']}")
+            views, likes, rate = vstats(v)
+            print(f"- {fmt_views(views)}・{fmt_rate(rate)} | {v['snippet']['title']} / {v['snippet']['channelTitle']} / {src['label']}")
         return
 
     if cands:
         ensure_labels()
     created = []
     for _, _, vid, src, v in cands:
-        title = f"[候補] {v['snippet']['title']}"[:240]
+        views, likes, rate = vstats(v)
+        title = f"[候補] {fmt_views(views)}・{fmt_rate(rate)} | {v['snippet']['title']}"[:240]
         res = gh("issues", "POST", {"title": title, "body": issue_body(v, src, ch_by_id.get(v["snippet"]["channelId"])),
                                     "labels": [LABEL]})
         created.append(vid)
         print(f"Issue #{res.get('number')}: {title}")
 
-    # 4) 一度Issueにした動画は二度と出さない
+    # 5) 一度Issueにした動画は二度と出さない
     all_seen = sorted((set(json.loads(SEEN.read_text(encoding="utf-8"))) if SEEN.exists() else set()) | set(created))
     SEEN.write_text(json.dumps(all_seen, indent=0) + "\n", encoding="utf-8", newline="\n")
 

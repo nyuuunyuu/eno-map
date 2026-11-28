@@ -1,8 +1,14 @@
 name: 採用した候補を講座にする
 
+# ラベル「採用」をつけた Issue を、まとめて1本のプルリクにする。
+# ・ラベルをつけてから3分待ち、その間に採用された分もまとめて処理する
+# ・まとめプルリク（ブランチ adopt/batch）が開いている間は、同じプルリクに追記する
+# ・処理した Issue にはラベル「PR作成済み」がつく（二重に処理しない）
+
 on:
   issues:
     types: [labeled]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -10,114 +16,185 @@ permissions:
   issues: write
   id-token: write
 
-concurrency: adopt-${{ github.event.issue.number }}
+concurrency:
+  group: adopt
+  cancel-in-progress: false
 
 jobs:
   adopt:
-    if: github.event.label.name == '採用'
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == '採用'
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BRANCH: adopt/batch
     steps:
+      - name: ほかの「採用」をつけ終わるまで3分待つ
+        if: github.event_name == 'issues'
+        run: sleep 180
+
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 処理する Issue を集める
+        id: gather
+        run: |
+          mkdir -p /tmp/adopt
+          gh label create "PR作成済み" --color 0e8a16 --description "講座を追加するプルリクに入れた" 2>/dev/null || true
+          gh issue list --label 採用 --state open --limit 30 --json number,title,body,labels \
+            | python3 -c "
+          import json, sys
+          xs = [i for i in json.load(sys.stdin) if not any(l['name'] == 'PR作成済み' for l in i['labels'])]
+          for i in xs: i.pop('labels')
+          json.dump(xs, open('/tmp/adopt/issues.json', 'w'), ensure_ascii=False, indent=1)
+          print(len(xs), 'issues:', [i['number'] for i in xs])
+          print('count=%d' % len(xs), file=open('$GITHUB_OUTPUT', 'a'))
+          "
+
+      - name: まとめプルリクのブランチを用意する
+        if: steps.gather.outputs.count != '0'
+        id: branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          echo "pr=$PR" >> "$GITHUB_OUTPUT"
+          if [ -n "$PR" ]; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            git merge --no-edit origin/main || { echo "::error::main との衝突。プルリク #$PR を先に Merge してください"; exit 1; }
+          else
+            git checkout -B "$BRANCH" origin/main
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.gather.outputs.count != '0'
         with:
           node-version: 22
       - uses: actions/setup-python@v5
+        if: steps.gather.outputs.count != '0'
         with:
           python-version: "3.12"
-      - run: npm ci
-
-      - name: Issueの内容をファイルにする
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          mkdir -p /tmp/adopt
-          gh issue view ${{ github.event.issue.number }} --json number,title,body > /tmp/adopt/issue.json
+      - if: steps.gather.outputs.count != '0'
+        run: npm ci
 
       - name: 字幕を取れたら取る（取れなくても続行）
+        if: steps.gather.outputs.count != '0'
         continue-on-error: true
         run: |
           pip install -q youtube-transcript-api
           python - <<'PY'
           import json, re
           from youtube_transcript_api import YouTubeTranscriptApi
-          body = json.load(open("/tmp/adopt/issue.json"))["body"]
-          vid = json.loads(re.search(r"<!-- eno-map-candidate\s*(\{.*\})\s*-->", body, re.S).group(1))["video_id"]
-          t = YouTubeTranscriptApi().fetch(vid, languages=["ja", "en"])
-          open("/tmp/adopt/transcript.txt", "w").write("\n".join(s.text for s in t))
-          print("transcript ok")
+          api = YouTubeTranscriptApi()
+          for it in json.load(open("/tmp/adopt/issues.json")):
+              try:
+                  meta = json.loads(re.search(r"<!-- eno-map-candidate\s*(\{.*\})\s*-->", it["body"], re.S).group(1))
+                  t = api.fetch(meta["video_id"], languages=["ja", "en"])
+                  open(f"/tmp/adopt/transcript-{it['number']}.txt", "w").write("\n".join(s.text for s in t))
+                  print(it["number"], "transcript ok")
+              except Exception as e:
+                  print(it["number"], "no transcript:", type(e).__name__)
           PY
 
       - name: Claudeが要約・分類してdata.jsonに追加
+        if: steps.gather.outputs.count != '0'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           claude_args: |
-            --max-turns 30
-            --allowedTools "Read,Edit,Write,Bash(python scripts/*),Bash(npm run lint)"
+            --max-turns 80
+            --allowedTools "Read,Edit,Write,Bash(python scripts/*),Bash(npm run lint),Bash(ls /tmp/adopt*)"
           prompt: |
-            あなたは「絵の独学マップ」の編集者です。/tmp/adopt/issue.json の動画候補を、data.json の講座（entries）に1件追加してください。
-            字幕があれば /tmp/adopt/transcript.txt も読んでください（無ければタイトル・概要欄・チャンネルの情報から書く）。
+            あなたは「絵の独学マップ」の編集者です。/tmp/adopt/issues.json にある動画候補（複数）を、
+            1件ずつ data.json の講座（entries）に追加してください。
+            各 Issue の本文の <!-- eno-map-candidate --> に動画の情報（URL・チャンネル・再生数など）があります。
+            字幕があれば /tmp/adopt/transcript-<Issue番号>.txt にあるので読んでください（無ければタイトル・概要欄・チャンネル情報から書く）。
 
-            手順:
-            1. data.json の meta / topics / levels / creators / entries と既存の講座の書き方を読む。
-            2. 新しい entry を作る:
-               - id: テーマの頭文字＋ハイフン＋英小文字の短い語（例 c-hue-shift）。既存と重複させない。
-               - title: 日本語。内容が一目で分かる短い題（例「色相をずらして影を塗る」）。
-               - topic: topics の id から1つ。level: 1=入門 2=基礎 3=応用。
-               - creator: creators にチャンネルがあればその id。無ければ creators に追加する
-                 （id は英小文字、name、handle は @ なし、url はチャンネルURL、platform は "YouTube"、
-                  followers は登録者数、lang、region（分かれば）、desc と style は他のクリエイターに合わせて日本語で短く）。
-               - platform: "YouTube"、url: 動画URL、stats: 再生数（例「12万回」）。
-               - points: 要点を2〜4個。日本語の要約で、発言の直訳や長い引用はしない。英語の動画も日本語で書く。
-               - practice: その日にできる具体的な練習課題を1つ。
-               - tags: 2〜4個。
-            3. 内容が絵の上達と関係ない・宣伝だけ・情報が足りず要約できない場合は、data.json を変更せず
-               /tmp/adopt/skip.txt に理由を1行書いて終了する。
-            4. meta.updated を今日の日付（YYYY-MM-DD）にする。
-            5. `npm run lint` を実行し、指摘があれば追加した文章を直す（既存の講座は触らない）。
-            6. `python scripts/build_pages.py` が成功することを確認する。
-            7. /tmp/adopt/summary.md に、追加した講座の id・題・テーマ・レベル・要点を短くまとめる。
+            1件ごとの書き方:
+            - id: テーマの頭文字＋ハイフン＋英小文字の短い語（例 c-hue-shift）。既存と重複させない。
+            - title: 日本語。内容が一目で分かる短い題。
+            - topic: topics の id から1つ。level: 1=入門 2=基礎 3=応用。
+            - creator: creators にチャンネルがあればその id。無ければ creators に追加する
+              （id は英小文字、name、handle は @ なし、url はチャンネルURL、platform は "YouTube"、
+               followers は登録者数、lang、region（分かれば）、desc と style は他のクリエイターに合わせて日本語で短く）。
+            - platform: "YouTube"、url: 動画URL、stats: 再生数（例「12万回」）。
+            - points: 要点を2〜4個。日本語の要約で、発言の直訳や長い引用はしない。英語の動画も日本語で書く。
+            - practice: その日にできる具体的な練習課題を1つ。
+            - tags: 2〜4個。
+            - 同じテーマ・レベルの既存講座の近くに入れる必要はない（entries の末尾に追加でよい）。
 
+            絵の上達と関係ない・宣伝や近況報告だけ・情報が足りず要約できないものは追加せず、見送りにする。
+
+            最後に:
+            1. meta.updated を今日の日付（YYYY-MM-DD）にする。
+            2. `npm run lint` を実行し、指摘があれば今回追加した文章を直す（既存の講座は触らない）。
+            3. `python scripts/build_pages.py` が成功することを確認する。
+            4. /tmp/adopt/result.json に次の形で結果を書く:
+               {"added": [{"issue": 3, "id": "a-skull-forms", "title": "…", "topic": "anatomy", "level": 2}],
+                "skipped": [{"issue": 5, "reason": "近況報告で講座ではない"}]}
             git の commit や push、プルリクの作成はしないでください（このあとのステップが行います）。
 
-      - name: 結果を確認
-        id: check
-        run: |
-          if [ -f /tmp/adopt/skip.txt ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
-          if [ -f /tmp/adopt/summary.md ]; then
-            printf '\n\nCloses #%s\n' "${{ github.event.issue.number }}" >> /tmp/adopt/summary.md
-          else
-            printf 'Issue #%s の候補を講座に追加しました。\n\nCloses #%s\n' "${{ github.event.issue.number }}" "${{ github.event.issue.number }}" > /tmp/adopt/summary.md
-          fi
-
-      - name: 見送りならIssueにコメントして終了
-        if: steps.check.outputs.skip == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh issue comment ${{ github.event.issue.number }} --body "Claudeが見送りました：$(cat /tmp/adopt/skip.txt)"
-          gh issue edit ${{ github.event.issue.number }} --remove-label 採用
-
       - name: 文章チェック
-        if: steps.check.outputs.skip != 'true'
+        if: steps.gather.outputs.count != '0'
         run: npm run lint
 
-      - name: プルリクを作る
-        id: pr
-        if: steps.check.outputs.skip != 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: adopt/issue-${{ github.event.issue.number }}
-          add-paths: data.json
-          commit-message: "講座を追加 (#${{ github.event.issue.number }})"
-          title: "講座を追加：${{ github.event.issue.title }}"
-          body-path: /tmp/adopt/summary.md
-          delete-branch: true
-
-      - name: Issueにプルリクのリンクを書く
-        if: steps.check.outputs.skip != 'true' && steps.pr.outputs.pull-request-number != ''
+      - name: commit・push・プルリク・Issueへの返信
+        if: steps.gather.outputs.count != '0'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.branch.outputs.pr }}
         run: |
-          gh issue comment ${{ github.event.issue.number }} --body "プルリクを作りました → ${{ steps.pr.outputs.pull-request-url }}
-          内容を確認して Merge すると公開されます。Mergeするとこの Issue も閉じます。"
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          def sh(*args, check=True):
+              print("+", " ".join(args))
+              return subprocess.run(args, check=check, text=True, capture_output=True).stdout.strip()
+
+          issues = {i["number"]: i for i in json.load(open("/tmp/adopt/issues.json"))}
+          try:
+              res = json.load(open("/tmp/adopt/result.json"))
+          except Exception:
+              res = {"added": [], "skipped": []}
+          added = [a for a in res.get("added", []) if a.get("issue") in issues]
+          skipped = [s for s in res.get("skipped", []) if s.get("issue") in issues]
+          done = {a["issue"] for a in added} | {s["issue"] for s in skipped}
+          missing = [n for n in issues if n not in done]
+
+          for s in skipped:
+              sh("gh", "issue", "close", str(s["issue"]), "--reason", "not planned",
+                 "--comment", f"Claudeが見送りました：{s.get('reason', '')}")
+          for n in missing:
+              sh("gh", "issue", "comment", str(n), "--body",
+                 "Claudeがこの候補を処理できませんでした。もう一度「採用」をつけ直すか、Actions画面から再実行してください。")
+              sh("gh", "issue", "edit", str(n), "--remove-label", "採用", check=False)
+
+          if not added or not sh("git", "status", "--porcelain", "data.json"):
+              print("追加なし")
+              raise SystemExit(0)
+
+          branch = os.environ["BRANCH"]
+          sh("git", "add", "data.json")
+          sh("git", "commit", "-m", "講座を追加: " + ", ".join(f"#{a['issue']}" for a in added))
+          sh("git", "push", "--force-with-lease", "origin", f"HEAD:{branch}")
+
+          lv = {1: "入門", 2: "基礎", 3: "応用"}
+          lines = [f"- #{a['issue']} → `{a.get('id','')}` {a.get('title','')}（{a.get('topic','')}・{lv.get(a.get('level'), '')}）"
+                   for a in added]
+          pr = os.environ.get("PR")
+          if pr:
+              body = sh("gh", "pr", "view", pr, "--json", "body", "--jq", ".body")
+              head, _, tail = body.partition("\n---\n")
+              closes = tail.strip().splitlines() + [f"Closes #{a['issue']}" for a in added]
+              sh("gh", "pr", "edit", pr, "--body", head.rstrip() + "\n" + "\n".join(lines) + "\n---\n" + "\n".join(closes))
+              url = sh("gh", "pr", "view", pr, "--json", "url", "--jq", ".url")
+          else:
+              body = ("採用した候補を講座に追加します。中身を確認して Merge すると公開されます。\n\n"
+                      + "\n".join(lines) + "\n---\n" + "\n".join(f"Closes #{a['issue']}" for a in added))
+              url = sh("gh", "pr", "create", "--head", branch, "--base", "main",
+                       "--title", "講座を追加（採用分まとめ）", "--body", body)
+
+          for a in added:
+              sh("gh", "issue", "edit", str(a["issue"]), "--add-label", "PR作成済み")
+              sh("gh", "issue", "comment", str(a["issue"]), "--body",
+                 f"講座 `{a.get('id','')}` としてプルリクに入れました → {url}\nMerge すると公開され、この Issue も閉じます。")
+          PY

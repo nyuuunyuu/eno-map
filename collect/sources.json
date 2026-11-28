@@ -6,6 +6,7 @@
     "keyword_lookback_days": 30,
     "keywords_per_run": 2,
     "keyword_min_views": 20000,
+    "min_like_rate": 0.015,
     "min_duration_sec": 30,
     "max_duration_sec": 3600
   },
@@ -32,5 +33,38 @@
     {"q": "art fundamentals beginner", "lang": "en", "topic_hint": "form"},
     {"q": "配色 イラスト 解説", "lang": "ja", "topic_hint": "color"},
     {"q": "人体 描き方 解説", "lang": "ja", "topic_hint": "anatomy"}
-  ]
+  ],
+  "popular": {
+    "_説明": "投稿日を問わず、再生数の多い順に世界中から探す。1日 per_run 個ずつ順番に検索（1回100ユニット）。",
+    "per_run": 6,
+    "min_views": 100000,
+    "max_issues": 12,
+    "queries": [
+      {"q": "how to draw anatomy tutorial", "lang": "en", "topic_hint": "anatomy"},
+      {"q": "figure drawing fundamentals", "lang": "en", "topic_hint": "anatomy"},
+      {"q": "how to draw hands tutorial", "lang": "en", "topic_hint": "anatomy"},
+      {"q": "how to draw faces tutorial", "lang": "en", "topic_hint": "anatomy"},
+      {"q": "perspective drawing for beginners", "lang": "en", "topic_hint": "perspective"},
+      {"q": "color theory for artists", "lang": "en", "topic_hint": "color"},
+      {"q": "light and shadow tutorial art", "lang": "en", "topic_hint": "light"},
+      {"q": "value painting tutorial", "lang": "en", "topic_hint": "value"},
+      {"q": "digital painting tutorial", "lang": "en", "topic_hint": "render"},
+      {"q": "composition in art tutorial", "lang": "en", "topic_hint": "design"},
+      {"q": "drawing fundamentals beginners", "lang": "en", "topic_hint": "form"},
+      {"q": "shading techniques drawing", "lang": "en", "topic_hint": "value"},
+      {"q": "人体 描き方", "lang": "ja", "topic_hint": "anatomy"},
+      {"q": "イラスト 上達 方法", "lang": "ja", "topic_hint": "form"},
+      {"q": "パース 描き方 解説", "lang": "ja", "topic_hint": "perspective"},
+      {"q": "厚塗り メイキング 解説", "lang": "ja", "topic_hint": "render"},
+      {"q": "色塗り コツ 解説", "lang": "ja", "topic_hint": "color"},
+      {"q": "顔の描き方", "lang": "ja", "topic_hint": "anatomy"},
+      {"q": "手の描き方", "lang": "ja", "topic_hint": "anatomy"},
+      {"q": "光と影 イラスト 解説", "lang": "ja", "topic_hint": "light"},
+      {"q": "デッサン 基礎", "lang": "ja", "topic_hint": "form"},
+      {"q": "teoría del color pintura", "lang": "es", "topic_hint": "color"},
+      {"q": "cómo dibujar anatomía", "lang": "es", "topic_hint": "anatomy"},
+      {"q": "인체 그리기 강좌", "lang": "ko", "topic_hint": "anatomy"},
+      {"q": "그림 채색 강좌", "lang": "ko", "topic_hint": "render"}
+    ]
+  }
 }
