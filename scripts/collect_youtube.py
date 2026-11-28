@@ -223,11 +223,14 @@ def main():
     # 1) チャンネルの新着（優先）
     picked = []  # (video_id, source)
     ch_by_id = {}
+    calls, errors = 0, 0
     for ch in cfg["channels"]:
         label = ch.get("name") or ch.get("handle")
+        calls += 1
         try:
             info = resolve_channel(ch)
         except RuntimeError as e:
+            errors += 1
             print(f"::warning::{label}: {e}")
             continue
         if not info:
@@ -248,12 +251,20 @@ def main():
     n = s["keywords_per_run"]
     start = (now.timetuple().tm_yday * n) % max(len(kws), 1)
     for kw in [kws[(start + i) % len(kws)] for i in range(min(n, len(kws)))]:
+        calls += 1
         try:
             for vid in keyword_search(kw, kw_since):
                 picked.append((vid, {"label": f"キーワード：{kw['q']}", "topic_hint": kw.get("topic_hint", ""),
                                      "priority": 1}))
         except RuntimeError as e:
+            errors += 1
             print(f"::warning::検索失敗 {kw['q']}: {e}")
+
+    # APIが1回も成功しなかったら、緑のまま終わらず失敗（赤）にする
+    if calls and errors == calls:
+        print("::error::YouTube APIへの呼び出しがすべて失敗しました。APIキー（YOUTUBE_API_KEY）と、"
+              "Google Cloudで YouTube Data API v3 が有効か・キーの「APIの制限」を確認してください。")
+        sys.exit(1)
 
     # 3) 重複・既知を除いて詳細を取得
     seen = known_video_ids()
